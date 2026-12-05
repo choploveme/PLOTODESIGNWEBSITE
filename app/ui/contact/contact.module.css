@@ -1,0 +1,130 @@
+/* Contact form, set to design.md: the dotted reference board on the left (two thirds),
+   the brief on the right (bare underlined fields, one pill: Send).
+   No shadows, boxes or radius. Every line and fill derives from currentColor, so it follows the
+   Contact section's day / night colours without its own theme. */
+
+.form {
+  --soft: color-mix(in srgb, currentColor 50%, transparent);
+  --line: color-mix(in srgb, currentColor 16%, transparent);
+  --fill: color-mix(in srgb, currentColor 4%, transparent);
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  gap: 48px 40px;
+  align-items: stretch;
+}
+.canvas { min-width: 0; }
+.hint { font-size: 12px; line-height: 1.3; color: var(--soft); }
+.thanks {
+  font-family: var(--font-display, serif);
+  font-size: 23px;
+  line-height: 1.15;
+  margin: 0;
+}
+
+/* ── reference board ───────────────────────────────────── */
+.field { display: flex; flex-direction: column; gap: 12px; }
+.board {
+  position: relative;
+  height: clamp(480px, 78svh, 900px);
+  overflow: hidden;
+  background-color: var(--fill);
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.board:active { cursor: grabbing; }
+.plane { position: absolute; inset: 0; }
+.piece { position: absolute; cursor: move; }
+.piece img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.remove,
+.handle {
+  position: absolute;
+  border: 0;
+  padding: 0;
+  background: #fff;
+  color: #000;
+  mix-blend-mode: difference; /* design.md: floating controls invert over imagery */
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+.remove { top: 0; right: 0; width: 20px; height: 20px; font-size: 14px; line-height: 20px; cursor: pointer; }
+.handle { right: 0; bottom: 0; width: 12px; height: 12px; cursor: nwse-resize; }
+.piece:hover .remove,
+.piece:hover .handle { opacity: 1; }
+.empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0 24px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--soft);
+  pointer-events: none;
+}
+.add {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  font: inherit;
+  font-size: 12px;
+  color: inherit;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: transparent;
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+
+/* ── the brief: label, name, email, note, Send ─────────── */
+.details { display: flex; flex-direction: column; gap: 20px; }
+.details > :first-child { margin-bottom: -8px; } /* sits like the board's own label */
+.details input,
+.details textarea {
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 10px 0;
+  outline: none;
+  resize: none;
+  transition: border-color 220ms ease;
+}
+.details :is(input, textarea):focus { border-bottom-color: currentColor; }
+.details :is(input, textarea)::placeholder { color: var(--soft); }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.send {
+  font-family: var(--font-label, inherit);
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  padding: 16px 40px;
+  border: 1px solid currentColor;
+  border-radius: 99px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 220ms ease, opacity 220ms ease;
+}
+.send:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.send:disabled { opacity: 0.4; cursor: default; }
+
+@media (max-width: 1099px) {
+  .form { grid-template-columns: 1fr; }
+  .foot { margin-top: 8px; }
+}
+@media (max-width: 720px) {
+  .board { height: 70svh; }
+  .remove, .handle { opacity: 1; }
+  .foot { flex-direction: column; align-items: stretch; }
+  .details :is(input, textarea) { font-size: 16px; } /* no iOS zoom */
+}

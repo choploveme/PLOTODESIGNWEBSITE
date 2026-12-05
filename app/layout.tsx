@@ -1,48 +1,26 @@
+/**
+ * [INPUT]: next/font/google (Instrument Serif, Space Grotesk, Inter), globals.css
+ * [OUTPUT]: RootLayout, metadata
+ * [POS]: app root layout; font roles map design.md (Glyphius / BT Grotesk / Bolton) to free fonts
+ * [PROTOCOL]: update this header when the shape changes
+ */
 import type { Metadata } from "next";
-import { Footer } from "@/components/footer";
-import { Header } from "@/components/header";
-import { site } from "@/data/site";
+import { Instrument_Serif, Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
+const display = Instrument_Serif({ variable: "--font-display", weight: "400", subsets: ["latin"] });
+const label = Space_Grotesk({ variable: "--font-label", subsets: ["latin"] });
+const body = Inter({ variable: "--font-body", subsets: ["latin"] });
+
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: {
-    default: "PLOTO | AI Fashion Creative Studio",
-    template: "%s | PLOTO"
-  },
-  description: site.description,
-  openGraph: {
-    title: "PLOTO | AI Fashion Creative Studio",
-    description: site.description,
-    url: site.url,
-    siteName: site.name,
-    images: [
-      {
-        url: "/assets/hero-studio.png",
-        width: 1600,
-        height: 1000,
-        alt: "PLOTO AI fashion creative studio"
-      }
-    ],
-    locale: "en_US",
-    type: "website"
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "PLOTO | AI Fashion Creative Studio",
-    description: site.description,
-    images: ["/assets/hero-studio.png"]
-  }
+  title: "PLOTO — AICG Creative Direction, NYC",
+  description: "Custom AI Photography | Fashion Visual Direction",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body>
-        <Header />
-        {children}
-        <Footer />
-      </body>
+    <html lang="en" className={`${display.variable} ${label.variable} ${body.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
